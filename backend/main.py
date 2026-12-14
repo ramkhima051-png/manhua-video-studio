@@ -56,6 +56,65 @@ def get_audio_duration(audio_path: Path) -> float:
     except Exception:
         return 4.0
 
+def _split_tts_chunks(text: str, max_len: int = 160) -> List[str]:
+    for sep in ["।", ".", "?", "!", "\n"]:
+        text = text.replace(sep, sep + "|")
+    parts = [p.strip() for p in text.split("|") if p.strip()]
+    chunks: List[str] = []
+    for part in parts:
+        if len(part) <= max_len:
+            chunks.append(part)
+        else:
+            words = part.split()
+            cur = ""
+            for w in words:
+                if len(cur) + len(w) + 1 <= max_len:
+                    cur = (cur + " " + w).strip()
+                else:
+                    if cur:
+                        chunks.append(cur)
+                    cur = w
+            if cur:
+                chunks.append(cur)
+    return chunks or [text[:max_len]]
+
+
+def _google_tts_fallback(text: str, speaker: str, voice_mode: str, out_path: Path):
+    chunks = _split_tts_chunks(text, 160)
+    raw_mp3 = out_path.with_suffix(".raw.mp3")
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"}
+    with open(raw_mp3, "wb") as f:
+        for chunk in chunks:
+            r = requests.get(
+                "https://translate.googleapis.com/translate_tts",
+                params={"ie": "UTF-8", "client": "gtx", "tl": "hi", "q": chunk},
+                headers=headers,
+                timeout=20,
+            )
+            r.raise_for_status()
+            f.write(r.content)
+            time.sleep(0.15)
+
+    pitch_factor = 0.94
+    tempo = 1.12
+    if voice_mode == "female_lead" or (voice_mode == "drama_mix" and speaker == "female"):
+        pitch_factor = 1.14
+        tempo = 1.02
+    elif voice_mode == "drama_mix" and speaker == "system":
+        pitch_factor = 1.08
+        tempo = 1.15
+
+    adj_tempo = max(0.5, min(2.0, tempo / pitch_factor))
+    af = f"asetrate=24000*{pitch_factor},aresample=24000,atempo={adj_tempo:.3f}"
+    res = subprocess.run(
+        ["ffmpeg", "-y", "-i", str(raw_mp3), "-af", af, str(out_path)],
+        capture_output=True,
+    )
+    if res.returncode != 0 or not out_path.exists():
+        shutil.move(str(raw_mp3), str(out_path))
+    elif raw_mp3.exists():
+        raw_mp3.unlink()
+
 
 async def synthesize_voice(text: str, speaker: str, voice_mode: str, out_path: Path):
     voice = "hi-IN-MadhurNeural"
@@ -76,8 +135,12 @@ async def synthesize_voice(text: str, speaker: str, voice_mode: str, out_path: P
             voice = "hi-IN-MadhurNeural"
             rate = "+8%"
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-    await communicate.save(str(out_path))
+    try:
+        communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+        await communicate.save(str(out_path))
+    except Exception:
+        await asyncio.to_thread(_google_tts_fallback, text, speaker, voice_mode, out_path)
+    
 
 
 def generate_anime_image(prompt: str, art_style: str, out_path: Path, seed: int):
