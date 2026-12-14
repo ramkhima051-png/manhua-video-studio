@@ -3,53 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Manhua &amp; Donghua Long Story Studio</title>
+  <title>Manhua Story Studio — 1–2 घंटे की लंबी एनीमे कहानियाँ</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans pb-24">
-  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <span class="bg-rose-600 text-white font-bold px-2.5 py-1 rounded-lg text-sm">▶ AI</span>
-      <div>
-        <h1 class="font-bold text-base leading-tight">Manhua Story Studio</h1>
-        <p class="text-[11px] text-slate-400">1–2 घंटे की लंबी एनीमे कहानियाँ</p>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="bg-rose-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md">▶ AI</span>
+        <div>
+          <h1 class="text-base font-bold leading-tight text-white">Manhua Story Studio</h1>
+          <p class="text-[11px] text-slate-400">1–2 घंटे की लंबी एनीमे कहानियाँ</p>
+        </div>
       </div>
+      <span id="statusBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+        ● सर्वर सेट करें
+      </span>
     </div>
-    <span id="connBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-      सर्वर सेट करें
-    </span>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+  <main class="max-w-3xl mx-auto px-4 py-5 space-y-5">
+    <!-- चरण 1: सर्वर और API कनेक्शन -->
     <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-rose-400">⚙️ 1. क्लाउड सर्वर और API कनेक्शन</h2>
-        <button onclick="testServer()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg border border-slate-700">
+        <h2 class="text-sm font-bold text-rose-400">⚙ 1. क्लाउड सर्वर और API कनेक्शन</h2>
+        <button type="button" onclick="testServer()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium">
           कनेक्शन जांचें
         </button>
       </div>
+
       <div>
         <label class="block text-xs text-slate-400 mb-1">Render क्लाउड सर्वर URL</label>
-        <input id="serverUrl" type="url" placeholder="https://your-app.onrender.com"
-          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-rose-500" />
+        <input id="serverUrl" type="url" oninput="saveSettings()"
+          placeholder="https://manhua-video-studio.onrender.com"
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
       </div>
+
       <div>
         <label class="block text-xs text-slate-400 mb-1">मुफ़्त Gemini API Key (Google AI Studio से)</label>
-        <input id="geminiKey" type="password" placeholder="AIzaSy..."
-          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-rose-500" />
+        <input id="geminiKey" type="password" oninput="saveSettings()"
+          placeholder="AIzaSy..."
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
       </div>
     </section>
 
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-      <h2 class="text-sm font-semibold text-emerald-400">🎬 2. लंबी कहानी और वीडियो सेटिंग्स</h2>
+    <!-- चरण 2: कहानी और वीडियो सेटिंग्स -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+      <h2 class="text-sm font-bold text-emerald-400">🎬 2. लंबी कहानी और वीडियो सेटिंग्स</h2>
 
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="setPreset('नौकरी जाने के बाद एक गरीब लड़के को ठगी रोकने वाला सुपर सिस्टम मिला, जिससे वह हर धोखेबाज का पर्दाफाश करके करोड़पति बन गया')"
-          class="text-xs bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg border border-slate-700">
+      <div class="flex flex-wrap gap-2">
+        <button type="button"
+          onclick="setPreset('नौकरी जाने के बाद एक गरीब लड़के को ठगी रोकने वाला सुपर सिस्टम मिला, जिससे वह हर धोखेबाज़ का पर्दाफाश करके करोड़पति बन गया')"
+          class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">
           🔥 सुपर सिस्टम ड्रामा
         </button>
-        <button type="button" onclick="setPreset('दुनिया का नंबर-1 गेमर मरने के बाद एक कमज़ोर कंकाल के रूप में पुनर्जन्म लेता है और इवोल्यूशन सिस्टम से सबसे शक्तिशाली सम्राट बनता है')"
-          class="text-xs bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg border border-slate-700">
+        <button type="button"
+          onclick="setPreset('दुनिया का नंबर-1 गेमर मरने के बाद एक कमज़ोर कंकाल के रूप में पुनर्जन्म लेता है और इवोल्यूशन सिस्टम से सबसे शक्तिशाली सम्राट बनता है')"
+          class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">
           💀 कंकाल इवोल्यूशन
         </button>
       </div>
@@ -57,60 +67,62 @@
       <div>
         <label class="block text-xs text-slate-400 mb-1">कहानी का विषय (Topic)</label>
         <textarea id="storyTopic" rows="3" placeholder="अपनी कहानी का विचार लिखें..."
-          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="block text-xs text-slate-400 mb-1">वीडियो की लंबाई</label>
-          <select id="duration" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-            <option value="10">10 मिनट (1 अध्याय - तेज़ टेस्ट)</option>
+          <select id="durationMinutes" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2.5 text-xs text-white">
+            <option value="10" selected>10 मिनट (1 अध्याय - तेज़)</option>
             <option value="30">30 मिनट (3 अध्याय)</option>
-            <option value="60" selected>1 घंटा / 60 मिनट (6 अध्याय)</option>
+            <option value="60">1 घंटा / 60 मिनट (6 अध्याय)</option>
             <option value="120">2 घंटे / 120 मिनट (12 अध्याय)</option>
           </select>
         </div>
 
         <div>
           <label class="block text-xs text-slate-400 mb-1">हिंदी वॉइस मोड</label>
-          <select id="voiceMode" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+          <select id="voiceMode" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2.5 text-xs text-white">
             <option value="drama_mix" selected>मिक्स ड्रामा (पुरुष + महिला + सिस्टम)</option>
-            <option value="male_lead">Madhur (पुरुष नैरेटर)</option>
-            <option value="female_lead">Swara (महिला नैरेटर)</option>
+            <option value="male_lead">पुरुष मुख्य आवाज़</option>
+            <option value="female_lead">महिला मुख्य आवाज़</option>
           </select>
         </div>
       </div>
 
       <div>
-        <label class="block text-xs text-slate-400 mb-1">एनीमे / मन्हुआ विज़ुअल स्टाइल</label>
-        <select id="artStyle" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-          <option value="Manhua fantasy anime, sharp lineart, dramatic lighting, vibrant colors, 4k">Manhua Fantasy Anime (रंगीन कॉमिक)</option>
-          <option value="Donghua 3D cinematic anime style, Unreal Engine 5 lighting, epic action">Donghua 3D Action (सिनेमैटिक 3D)</option>
-          <option value="Modern urban webtoon drama art, clean anime aesthetic, expressive faces">Modern Urban Webtoon (शहरी ड्रामा)</option>
-          <option value="Dark cultivation martial arts manhua, glowing aura, dramatic shadows">Dark Cultivation (रहस्यमयी व एक्शन)</option>
+        <label class="block text-xs text-slate-400 mb-1">एनीमे / मन्हुआ विजुअल स्टाइल</label>
+        <select id="artStyle" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white">
+          <option value="Manhua Fantasy Anime, vibrant webtoon comic art, dramatic lighting, ultra detailed">Manhua Fantasy Anime (रंगीन कॉमिक)</option>
+          <option value="Donghua 3D Action, cinematic 3D anime rendering, glowing aura, unreal engine 5 style">Donghua 3D Action (सिनेमैटिक 3D)</option>
+          <option value="Dark Cultivation Manhua, ink and neon spirit energy, epic martial arts fantasy">Dark Cultivation Manhua (डार्क कल्टीवेशन)</option>
         </select>
       </div>
 
-      <button id="startBtn" onclick="startGeneration()"
-        class="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-lg shadow-rose-600/20 transition">
+      <button type="button" id="startBtn" onclick="startGeneration()"
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 font-bold text-sm text-white shadow-lg shadow-rose-950/50 transition">
         🚀 पूरी AI वीडियो बनाना शुरू करें
       </button>
     </section>
 
-    <section id="progressCard" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+    <!-- चरण 3: लाइव स्टेटस और डाउनलोड -->
+    <section id="progressSection" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-sky-400">⏳ लाइव रेंडरिंग स्टेटस</h3>
-        <span id="pctText" class="text-sm font-bold text-emerald-400">0%</span>
+        <span class="text-xs font-bold text-amber-300">⏳ लाइव रेंडरिंग स्टेटस</span>
+        <span id="pctText" class="text-sm font-extrabold text-emerald-400">0%</span>
       </div>
-      <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden border border-slate-800">
-        <div id="progressBar" class="bg-gradient-to-r from-rose-500 to-emerald-500 h-full w-0 transition-all duration-500"></div>
+
+      <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-full transition-all duration-500" style="width: 0%"></div>
       </div>
-      <p id="stageText" class="text-xs text-slate-300">तैयारी शुरू हो रही है...</p>
+
+      <p id="stageText" class="text-xs text-slate-400">तैयार — ऊपर सेटिंग्स चुनकर वीडियो शुरू करें</p>
 
       <div id="downloadBox" class="hidden pt-2 space-y-3">
-        <video id="previewPlayer" controls class="w-full rounded-xl border border-slate-700 bg-black"></video>
-        <a id="downloadLink" href="#" download
-          class="block text-center w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl">
+        <video id="previewPlayer" controls class="w-full rounded-xl bg-black border border-slate-800"></video>
+        <a id="downloadLink" href="#" download="manhua_story.mp4"
+          class="block text-center w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm text-white">
           ⬇️ पूरी HD MP4 वीडियो डाउनलोड करें
         </a>
       </div>
@@ -120,11 +132,11 @@
   <script>
     const serverInput = document.getElementById('serverUrl');
     const keyInput = document.getElementById('geminiKey');
-    serverInput.value = localStorage.getItem('manhua_server') || '';
+    serverInput.value = localStorage.getItem('manhua_server') || 'https://manhua-video-studio.onrender.com';
     keyInput.value = localStorage.getItem('manhua_gemini_key') || '';
 
     function saveSettings() {
-      localStorage.setItem('manhua_server', serverInput.value.trim().replace(/\/$/, ''));
+      localStorage.setItem('manhua_server', serverInput.value.trim());
       localStorage.setItem('manhua_gemini_key', keyInput.value.trim());
     }
 
@@ -132,130 +144,136 @@
       document.getElementById('storyTopic').value = text;
     }
 
+    function resetBtn(label) {
+      const btn = document.getElementById('startBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    }
+
     async function testServer() {
       saveSettings();
-      const base = serverInput.value.trim().replace(/\/$/, '');
-      const badge = document.getElementById('connBadge');
-      if (!base) return alert('कृपया पहले Render सर्वर URL डालें।');
+      const base = serverInput.value.trim().replace(/\/+$/, '');
+      const badge = document.getElementById('statusBadge');
+      if (!base) return alert('कृपया पहले Render सर्वर URL भरें।');
       badge.textContent = 'जांच जारी...';
       try {
         const res = await fetch(base + '/');
         const data = await res.json();
-        if (data.status === 'online') {
+        if (res.ok && data.status === 'online') {
           badge.textContent = '● सर्वर लाइव है';
-          badge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          badge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        } else {
+          throw new Error('offline');
         }
       } catch (e) {
         badge.textContent = '● कनेक्ट नहीं हुआ';
-        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
         alert('सर्वर से संपर्क नहीं हो पाया। सुनिश्चित करें कि Render सर्विस चालू है।');
       }
     }
 
     let pollTimer = null;
+    let statusPath = '/api/status/';
+    let failCount = 0;
 
     async function startGeneration() {
       saveSettings();
-      const base = serverInput.value.trim().replace(/\/$/, '');
-      const gemini_api_key = keyInput.value.trim();
+      const base = serverInput.value.trim().replace(/\/+$/, '');
+      const apiKey = keyInput.value.trim();
       const topic = document.getElementById('storyTopic').value.trim();
-      const duration_minutes = parseInt(document.getElementById('duration').value, 10);
-      const art_style = document.getElementById('artStyle').value;
-      const voice_mode = document.getElementById('voiceMode').value;
+      const durationMinutes = parseInt(document.getElementById('durationMinutes').value, 10);
+      const voiceMode = document.getElementById('voiceMode').value;
+      const artStyle = document.getElementById('artStyle').value;
 
-      if (!base || !gemini_api_key || !topic) {
-        return alert('कृपया सर्वर URL, Gemini API Key और कहानी का विषय तीनों भरें।');
-      }
+      if (!base || !apiKey) return alert('कृपया Render सर्वर URL और Gemini API Key दोनों भरें।');
+      if (!topic) return alert('कृपया कहानी का विषय (Topic) लिखें या ऊपर से कोई बटन चुनें।');
 
       const btn = document.getElementById('startBtn');
       btn.disabled = true;
       btn.textContent = '⏳ क्लाउड सर्वर को भेजा जा रहा है...';
-
-      document.getElementById('progressCard').classList.remove('hidden');
       document.getElementById('downloadBox').classList.add('hidden');
+      document.getElementById('pctText').textContent = '0%';
+      document.getElementById('progressBar').style.width = '0%';
+      document.getElementById('stageText').textContent = 'क्लाउड सर्वर से जुड़ रहा है...';
+
+      if (pollTimer) clearInterval(pollTimer);
+      statusPath = '/api/status/';
+      failCount = 0;
 
       try {
-        const res = await fetch(base + '/api/create-video', {
+        const res = await fetch(`${base}/api/generate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ gemini_api_key, topic, duration_minutes, art_style, voice_mode })
+          body: JSON.stringify({
+            gemini_api_key: apiKey,
+            topic: topic,
+            duration_minutes: durationMinutes,
+            voice_mode: voiceMode,
+            art_style: artStyle
+          })
         });
-        const data = await res.json();
-        if (!data.job_id) throw new Error('Job ID नहीं मिली');
 
-        if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(() => checkProgress(base, data.job_id), 3500);
-      } catch (err) {
-        alert('त्रुटि: ' + err.message);
-        btn.disabled = false;
-        btn.textContent = '🚀 पूरी AI वीडियो बनाना शुरू करें';
+        const data = await res.json();
+        if (!res.ok || !data.job_id) {
+          throw new Error(data.detail || 'सर्वर ने अनुरोध स्वीकार नहीं किया');
+        }
+
+        pollTimer = setInterval(() => checkProgress(base, data.job_id), 3000);
+      } catch (e) {
+        document.getElementById('stageText').textContent = 'त्रुटि: ' + (e.message || 'सर्वर से संपर्क नहीं हो पाया');
+        resetBtn('🚀 पुनः प्रयास करें');
       }
     }
 
     async function checkProgress(base, jobId) {
       try {
-        const res = await fetch(`${base}/api/status/${jobId}`);
+        let res = await fetch(`${base}${statusPath}${jobId}`);
+        if (res.status === 404 && statusPath === '/api/status/') {
+          const altRes = await fetch(`${base}/api/jobs/${jobId}`);
+          if (altRes.ok) {
+            statusPath = '/api/jobs/';
+            res = altRes;
+          }
+        }
+
         const job = await res.json();
+        if (!res.ok || typeof job.progress === 'undefined') {
+          clearInterval(pollTimer);
+          document.getElementById('pctText').textContent = '0%';
+          document.getElementById('progressBar').style.width = '0%';
+          document.getElementById('stageText').textContent = 'सर्वर रीस्टार्ट हुआ — कृपया 10 मिनट चुनकर पुनः प्रयास करें';
+          resetBtn('🚀 पुनः प्रयास करें');
+          return;
+        }
+
+        failCount = 0;
         document.getElementById('pctText').textContent = job.progress + '%';
-            if (!res.ok || typeof job.progress === 'undefined') {
-      clearInterval(pollTimer);
-      document.getElementById('pctText').textContent = '0%';
-      document.getElementById('progressBar').style.width = '0%';
-      document.getElementById('stageText').textContent = 'सर्वर रीस्टार्ट हुआ — कृपया 10 मिनट चुनकर पुनः प्रयास करें';
-      const btn = document.getElementById('generateBtn');
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = '🚀 पुनः प्रयास करें';
-      }
-      return;
-    }
-
-    document.getElementById('pctText').textContent = job.progress + '%';
-    document.getElementById('progressBar').style.width = job.progress + '%';
-    document.getElementById('stageText').textContent = job.stage || '';
-
-    if (job.status === 'completed') {
-      clearInterval(pollTimer);
-      const videoUrl = base + job.download_url;
-      document.getElementById('previewPlayer').src = videoUrl;
-      document.getElementById('downloadLink').href = videoUrl;
-      document.getElementById('downloadBox').classList.remove('hidden');
-      const btn = document.getElementById('generateBtn');
-      btn.disabled = false;
-      btn.textContent = '🚀 नई AI वीडियो बनाएं';
-    } else if (job.status === 'failed') {
-      clearInterval(pollTimer);
-      const btn = document.getElementById('generateBtn');
-      btn.disabled = false;
-      btn.textContent = '🚀 पुनः प्रयास करें';
-    }
-  } catch (e) {}
-}
-</script>
-</body>
-</html>
-
         document.getElementById('progressBar').style.width = job.progress + '%';
-        document.getElementById('stageText').textContent = job.stage;
+        document.getElementById('stageText').textContent = job.stage || '';
 
         if (job.status === 'completed') {
           clearInterval(pollTimer);
-          const videoUrl = base + job.download_url;
+          const videoUrl = job.download_url.startsWith('http') ? job.download_url : base + job.download_url;
           document.getElementById('previewPlayer').src = videoUrl;
           document.getElementById('downloadLink').href = videoUrl;
           document.getElementById('downloadBox').classList.remove('hidden');
-          const btn = document.getElementById('startBtn');
-          btn.disabled = false;
-          btn.textContent = '🚀 नई AI वीडियो बनाएं';
+          resetBtn('🚀 नई AI वीडियो बनाएं');
         } else if (job.status === 'failed') {
           clearInterval(pollTimer);
-          const btn = document.getElementById('startBtn');
-          btn.disabled = false;
-          btn.textContent = '🚀 पुनः प्रयास करें';
+          document.getElementById('stageText').textContent = job.stage || job.error || 'वीडियो बनाने में त्रुटि आई';
+          resetBtn('🚀 पुनः प्रयास करें');
         }
-      } catch (e) {}
+      } catch (e) {
+        failCount++;
+        if (failCount >= 4) {
+          clearInterval(pollTimer);
+          document.getElementById('stageText').textContent = 'सर्वर से संपर्क टूट गया (रीस्टार्ट) — कृपया पुनः प्रयास करें';
+          resetBtn('🚀 पुनः प्रयास करें');
+        }
+      }
     }
   </script>
 </body>
-  </html>
-  
+</html>
