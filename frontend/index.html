@@ -197,6 +197,44 @@
         const res = await fetch(`${base}/api/status/${jobId}`);
         const job = await res.json();
         document.getElementById('pctText').textContent = job.progress + '%';
+            if (!res.ok || typeof job.progress === 'undefined') {
+      clearInterval(pollTimer);
+      document.getElementById('pctText').textContent = '0%';
+      document.getElementById('progressBar').style.width = '0%';
+      document.getElementById('stageText').textContent = 'सर्वर रीस्टार्ट हुआ — कृपया 10 मिनट चुनकर पुनः प्रयास करें';
+      const btn = document.getElementById('generateBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🚀 पुनः प्रयास करें';
+      }
+      return;
+    }
+
+    document.getElementById('pctText').textContent = job.progress + '%';
+    document.getElementById('progressBar').style.width = job.progress + '%';
+    document.getElementById('stageText').textContent = job.stage || '';
+
+    if (job.status === 'completed') {
+      clearInterval(pollTimer);
+      const videoUrl = base + job.download_url;
+      document.getElementById('previewPlayer').src = videoUrl;
+      document.getElementById('downloadLink').href = videoUrl;
+      document.getElementById('downloadBox').classList.remove('hidden');
+      const btn = document.getElementById('generateBtn');
+      btn.disabled = false;
+      btn.textContent = '🚀 नई AI वीडियो बनाएं';
+    } else if (job.status === 'failed') {
+      clearInterval(pollTimer);
+      const btn = document.getElementById('generateBtn');
+      btn.disabled = false;
+      btn.textContent = '🚀 पुनः प्रयास करें';
+    }
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
+
         document.getElementById('progressBar').style.width = job.progress + '%';
         document.getElementById('stageText').textContent = job.stage;
 
